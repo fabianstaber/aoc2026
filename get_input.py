@@ -8,15 +8,18 @@ def get_input(day):
     cookie = cf.read()
     cf.close()
 
+    try:
+        with open(day + '.txt') as f:
+            return f.read()
+    except FileNotFoundError:
+        url = URL + day + '/input'
+        r = requests.get(url, cookies={'session': cookie})
+        if r.status_code != 200:
+            print(f'error: status code {r.status_code}')
 
-    url = URL + day + '/input'
-    r = requests.get(url, cookies={'session': cookie})
-    if r.status_code != 200:
-        print(f'error: status code {r.status_code}')
+        text = r.text.rstrip()
+        f = open(day + '.txt', 'w')
+        f.write(text)
+        f.close()
 
-    text = r.text.rstrip()
-    f = open(day + '.txt', 'w')
-    f.write(text)
-    f.close()
-
-    return text
+        return text
