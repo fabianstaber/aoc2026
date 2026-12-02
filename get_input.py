@@ -14,8 +14,9 @@ def get_input(day):
     if r.status_code != 200:
         print(f'error: status code {r.status_code}')
 
+    text = r.text.rstrip()
     f = open(day + '.txt', 'w')
-    f.write(r.text)
+    f.write(text)
     f.close()
 
-    return r.text
+    return text
