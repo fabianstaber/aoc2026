@@ -9,5 +9,5 @@ def part_two():
     pass
 
 if __name__ == "__main__":
-    part_one()
-    part_two()
+    print("Part 1: " + str(part_one()))
+    print("Part 2: " + str(part_two()))
